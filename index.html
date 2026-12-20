@@ -17,28 +17,45 @@
     <script src="https://unpkg.com/gsap@3.12.2/dist/gsap.min.js"></script>
 
     <!-- Estils separats -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
     <header class="home-header">
         <nav>
-            <a href="index.html"><b>Inici</b></a>
-            <a href="about.html">Sobre EstudiPro</a>
-            <a href="help.html">Ajuda</a>
+            <a href="/"><b>Inici</b></a>
+            <a href="/about.html">Sobre EstudiPro</a>
+            <a href="/help.html">Ajuda</a>
             <li class="dropdown">
                 <a>Eines</a>
                 <ul class="submenu">
-                    <li><a class="submenu-item" href="eines/color-picker/" target="_blank" rel="noopener noreferrer">Color picker</a></li>
+                    <li><a class="submenu-item" href="/eines/color-picker/" target="_blank" rel="noopener noreferrer">Color picker</a></li>
                     <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard</a></li>
-                    <li><a class="submenu-item" href="eines/unit-conversor/" target="_blank" rel="noopener noreferrer">Conversor d'unitats</a></li>
+                    <li><a class="submenu-item" href="/eines/unit-conversor/" target="_blank" rel="noopener noreferrer">Conversor d'unitats</a></li>
                     <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer">Conversor de fitxers</a></li>
                     <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer">Taula periòdica</a></li>
                 </ul>
             </li>
+            <button type="button" id="authLogoutButton" class="auth-logout" hidden>Tanca la sessió</button>
         </nav>
     </header>
     <div id="header-hover-zone1"></div>
-    <div id="app" class="container" role="application">
+    <div id="authScreen" class="auth-screen" role="main" aria-live="polite">
+        <div class="auth-card">
+            <h1 id="authTitle">Benvingut/da a EstudiPro</h1>
+            <p id="authDescription">Inicia sessió amb AuthIdenta per utilitzar el temporitzador d'estudi.</p>
+            <div id="authLoading" class="auth-loading" hidden>
+                <span class="auth-spinner" aria-hidden="true"></span>
+                <p id="authLoadingText">Comprovant la sessió...</p>
+            </div>
+            <div id="authLogin">
+                <button type="button" id="authLoginButton" class="btn auth-primary">Continua amb AuthIdenta</button>
+                <p id="authError" class="auth-error" role="alert" hidden></p>
+                <button type="button" id="authRetryButton" class="btn auth-secondary" hidden>Torna-ho a provar</button>
+                <p id="authProvider" class="auth-provider">L'autenticació es gestiona mitjançant AuthIdenta.</p>
+            </div>
+        </div>
+    </div>
+    <div id="app" class="container" role="application" hidden>
         <div class="main">
             <div class="left">
                 <div>
@@ -143,6 +160,10 @@
         </aside>
     </div>
 
-    <script src="script.js"></script>
+    <script src="/auth-config.js"></script>
+    <script src="/auth-oauth.js"></script>
+    <script src="/auth-session.js"></script>
+    <script src="/auth.js"></script>
+    <script src="/script.js"></script>
 </body>
 </html>

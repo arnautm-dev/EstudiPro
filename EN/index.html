@@ -35,10 +35,27 @@
                     <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer">Periodic table</a></li>
                 </ul>
             </li>
+            <button type="button" id="authLogoutButton" class="auth-logout" hidden>Sign out</button>
         </nav>
     </header>
     <div id="header-hover-zone1"></div>
-    <div id="app" class="container" role="application">
+    <div id="authScreen" class="auth-screen" role="main" aria-live="polite">
+        <div class="auth-card">
+            <h1 id="authTitle">Welcome to EstudiPro</h1>
+            <p id="authDescription">Sign in with AuthIdenta to use the study timer.</p>
+            <div id="authLoading" class="auth-loading" hidden>
+                <span class="auth-spinner" aria-hidden="true"></span>
+                <p id="authLoadingText">Checking your session...</p>
+            </div>
+            <div id="authLogin">
+                <button type="button" id="authLoginButton" class="btn auth-primary">Continue with AuthIdenta</button>
+                <p id="authError" class="auth-error" role="alert" hidden></p>
+                <button type="button" id="authRetryButton" class="btn auth-secondary" hidden>Try again</button>
+                <p id="authProvider" class="auth-provider">Authentication is handled by AuthIdenta.</p>
+            </div>
+        </div>
+    </div>
+    <div id="app" class="container" role="application" hidden>
         <div class="main">
             <div class="left">
                 <div>
@@ -143,6 +160,10 @@
         </aside>
     </div>
 
+    <script src="/auth-config.js"></script>
+    <script src="/auth-oauth.js"></script>
+    <script src="/auth-session.js"></script>
+    <script src="/auth.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
