@@ -15,6 +15,8 @@ You can see the final work at [https://estudipro.netlify.app](https://estudipro.
 The main study timer requires an AuthIdenta account. Sign-in uses the OAuth 2.1
 Authorization Code flow with PKCE and the same Supabase project as Noteflow55.
 The OAuth session is kept in `sessionStorage` and refreshed while it is active.
+The account dialog displays only the name, username, and email returned by
+AuthIdenta; missing values are marked as not provided.
 
 The public OAuth client ID, Supabase URL, and publishable key are configured in
 `auth-config.js`. Register `https://estudipro.netlify.app/auth/callback` as an

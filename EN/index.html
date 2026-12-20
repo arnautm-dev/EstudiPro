@@ -35,9 +35,14 @@
                     <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer">Periodic table</a></li>
                 </ul>
             </li>
-            <button type="button" id="authLogoutButton" class="auth-logout" hidden>Sign out</button>
         </nav>
     </header>
+    <button type="button" id="authAccountButton" class="auth-account-trigger" aria-label="My account" title="My account" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.25"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+    </button>
     <div id="header-hover-zone1"></div>
     <div id="authScreen" class="auth-screen" role="main" aria-live="polite">
         <div class="auth-card">
@@ -159,6 +164,30 @@
             </div>
         </aside>
     </div>
+
+    <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle">
+        <div class="account-dialog__content">
+            <div class="account-dialog__heading">
+                <span class="account-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="3.25"></circle>
+                        <path d="M5 20a7 7 0 0 1 14 0"></path>
+                    </svg>
+                </span>
+                <h2 id="accountDialogTitle">My account</h2>
+            </div>
+            <dl class="account-details">
+                <div><dt data-profile-label="fullName">Full name</dt><dd id="profile-full-name"></dd></div>
+                <div><dt data-profile-label="username">Username</dt><dd id="profile-username"></dd></div>
+                <div><dt data-profile-label="email">Email</dt><dd id="profile-email"></dd></div>
+            </dl>
+            <div class="account-dialog__actions">
+                <a id="authIdentaAccountLink" class="btn auth-identa-link" href="https://authidenta.netlify.app/" target="_blank" rel="noopener noreferrer">Open your account at AuthIdenta</a>
+                <button type="button" id="accountLogoutButton" class="btn auth-dialog-logout">Sign out</button>
+                <button type="button" id="accountCloseButton" class="btn">Close</button>
+            </div>
+        </div>
+    </dialog>
 
     <script src="/auth-config.js"></script>
     <script src="/auth-oauth.js"></script>

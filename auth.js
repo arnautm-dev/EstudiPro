@@ -13,6 +13,13 @@
             login: "Continue with AuthIdenta",
             retry: "Try again",
             logout: "Sign out",
+            account: "My account",
+            accountLink: "Open your account at AuthIdenta",
+            close: "Close",
+            fullName: "Full name",
+            username: "Username",
+            email: "Email",
+            notProvided: "Not provided",
             provider: "Authentication is handled by AuthIdenta.",
             error: "Could not sign in with AuthIdenta. Please try again.",
             cancelled: "Authorization was cancelled.",
@@ -25,6 +32,13 @@
             login: "Continua amb AuthIdenta",
             retry: "Torna-ho a provar",
             logout: "Tanca la sessió",
+            account: "El meu compte",
+            accountLink: "Obre el teu compte a AuthIdenta",
+            close: "Tanca",
+            fullName: "Nom complet",
+            username: "Nom d'usuari",
+            email: "Correu electrònic",
+            notProvided: "No proporcionat",
             provider: "L'autenticació es gestiona mitjançant AuthIdenta.",
             error: "No s'ha pogut iniciar la sessió amb AuthIdenta. Torna-ho a provar.",
             cancelled: "Has cancel·lat l'autorització.",
@@ -37,7 +51,9 @@
     const loginButton = document.getElementById("authLoginButton");
     const errorPanel = document.getElementById("authError");
     const retryButton = document.getElementById("authRetryButton");
-    const logoutButton = document.getElementById("authLogoutButton");
+    const accountButton = document.getElementById("authAccountButton");
+    const accountDialog = document.getElementById("accountDialog");
+    const accountLogoutButton = document.getElementById("accountLogoutButton");
     const app = document.getElementById("app");
     let activeSession = null;
     let activeEndpoints = null;
@@ -53,6 +69,7 @@
         screen.hidden = false;
         loading.hidden = true;
         loginPanel.hidden = false;
+        accountButton.hidden = true;
         errorPanel.hidden = !message;
         retryButton.hidden = !message;
         errorPanel.textContent = message || "";
@@ -62,7 +79,26 @@
     function showApp() {
         screen.hidden = true;
         app.hidden = false;
-        logoutButton.hidden = false;
+        accountButton.hidden = false;
+    }
+
+    function displayValue(value) {
+        if (typeof value !== "string" || !value.trim()) return messages.notProvided;
+        return value.trim();
+    }
+
+    function renderAccount(user) {
+        const metadata = user.user_metadata || {};
+        const fullName = metadata.full_name || metadata.name || user.name || user.full_name;
+        const username = metadata.username || user.username;
+        const values = {
+            "profile-full-name": displayValue(fullName),
+            "profile-username": displayValue(username),
+            "profile-email": displayValue(user.email)
+        };
+        Object.entries(values).forEach(([id, value]) => {
+            document.getElementById(id).textContent = value;
+        });
     }
 
     function isCallback() {
@@ -181,7 +217,7 @@
         EstudiProOAuth.clearPkceState();
         activeSession = null;
         activeEndpoints = null;
-        logoutButton.disabled = true;
+        accountLogoutButton.disabled = true;
         try {
             await EstudiProOAuth.logout(endpoints, session, destination);
         }
@@ -199,10 +235,31 @@
         document.getElementById("authProvider").textContent = messages.provider;
         loginButton.textContent = messages.login;
         retryButton.textContent = messages.retry;
-        logoutButton.textContent = messages.logout;
+        accountButton.setAttribute("aria-label", messages.account);
+        accountButton.title = messages.account;
+        document.getElementById("accountDialogTitle").textContent = messages.account;
+        document.getElementById("accountCloseButton").textContent = messages.close;
+        document.getElementById("authIdentaAccountLink").textContent = messages.accountLink;
+        document.querySelectorAll("[data-profile-label]").forEach(element => {
+            const label = messages[element.dataset.profileLabel];
+            if (label) element.textContent = label;
+        });
+        accountLogoutButton.textContent = messages.logout;
         loginButton.addEventListener("click", startLogin);
         retryButton.addEventListener("click", startLogin);
-        logoutButton.addEventListener("click", signOut);
+        accountButton.addEventListener("click", () => {
+            if (!activeSession || !activeSession.user) {
+                console.error("Cannot display the account without an authenticated user.");
+                showLogin(messages.error);
+                return;
+            }
+            renderAccount(activeSession.user);
+            accountDialog.showModal();
+        });
+        document.getElementById("accountCloseButton").addEventListener("click", () => {
+            accountDialog.close();
+        });
+        accountLogoutButton.addEventListener("click", signOut);
 
         if (isCallback()) {
             await handleCallback();
