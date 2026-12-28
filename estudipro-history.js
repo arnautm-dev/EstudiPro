@@ -150,17 +150,16 @@
         return true;
     }
 
-    async function reconcile() {
+    async function reconcile(migrationLocal) {
         const remote = await fetchRemote();
         if (remote === null) return;
-        const local = loadLocalHistory();
         const session = getSession();
         if (!session) return;
         const userId = session.user.id;
         const previousOwner = localStorage.getItem(OWNER_KEY);
 
         if (previousOwner && previousOwner !== userId) {
-            saveUserCache(previousOwner, local);
+            saveUserCache(previousOwner, migrationLocal);
             const reconciledLocal = remoteToLocal(remote);
             saveLocalHistory(reconciledLocal);
             saveUserCache(userId, reconciledLocal);
@@ -169,7 +168,9 @@
             return;
         }
 
-        const cache = previousOwner === userId ? loadUserCache(userId) : local;
+        const cache = previousOwner === userId
+            ? loadUserCache(userId)
+            : migrationLocal;
         const remoteKeys = new Set(remote.map(remoteKey));
         const uniqueLocal = [];
         cache.forEach(item => {
@@ -201,13 +202,22 @@
             activeSession = session;
         },
         clearView() {
-            localStorage.setItem(LS_HISTORY_KEY, "[]");
-            localStorage.removeItem(OWNER_KEY);
-            window.dispatchEvent(new CustomEvent("estudipro-history-changed"));
+            const ownerId = localStorage.getItem(OWNER_KEY);
+            if (ownerId) {
+                const cachedHistory = loadUserCache(ownerId);
+                saveLocalHistory(cachedHistory);
+            }
+            else {
+                localStorage.setItem(LS_HISTORY_KEY, "[]");
+                window.dispatchEvent(new CustomEvent("estudipro-history-changed"));
+            }
         },
         async initialize(session) {
             activeSession = session;
-            await queueSync(reconcile);
+            const migrationLocal = loadLocalHistory();
+            localStorage.setItem(LS_HISTORY_KEY, "[]");
+            window.dispatchEvent(new CustomEvent("estudipro-history-changed"));
+            await queueSync(() => reconcile(migrationLocal));
         },
         async addSession(name, durationSeconds) {
             return queueSync(async () => {
