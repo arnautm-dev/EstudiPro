@@ -63,6 +63,15 @@
     let activeEndpoints = null;
     let refreshPromise = null;
 
+    function notifyAuthChanged(session) {
+        window.dispatchEvent(new CustomEvent("estudipro-auth-changed", {
+            detail: { session: session || null }
+        }));
+        if (window.EstudiProHistorySync) {
+            window.EstudiProHistorySync.setSession(session || null);
+        }
+    }
+
     function setLoading() {
         screen.hidden = false;
         loading.hidden = false;
@@ -183,6 +192,7 @@
                     activeSession.refreshToken,
                     activeSession.expiresAt
                 );
+                notifyAuthChanged(activeSession);
                 EstudiProSession.scheduleRefresh(activeSession, () => {
                     refreshActiveSession().catch(error => {
                         console.error("EstudiPro session refresh failed:", error);
@@ -193,6 +203,7 @@
             catch (error) {
                 EstudiProSession.clear();
                 activeSession = null;
+                notifyAuthChanged(null);
                 console.error("EstudiPro session refresh failed:", error);
                 showApp();
                 throw error;
@@ -227,6 +238,7 @@
         EstudiProOAuth.clearPkceState();
         activeSession = null;
         activeEndpoints = null;
+        notifyAuthChanged(null);
         accountLogoutButton.disabled = true;
         try {
             await EstudiProOAuth.logout(endpoints, session, destination);
@@ -303,6 +315,12 @@
                     refreshActiveSession().catch(error => {
                         console.error("EstudiPro session refresh failed:", error);
                     });
+                });
+            }
+            notifyAuthChanged(activeSession);
+            if (window.EstudiProHistorySync) {
+                EstudiProHistorySync.initialize(activeSession).catch(error => {
+                    console.error("Could not synchronise EstudiPro history:", error);
                 });
             }
             showApp();
