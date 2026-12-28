@@ -2,7 +2,8 @@
     "use strict";
 
     const LS_HISTORY_KEY = "estudi_history_v1";
-    const MIGRATION_KEY = "estudipro_history_migrated_v1";
+    const OWNER_KEY = "estudipro_history_owner_v1";
+    const USER_CACHE_PREFIX = "estudipro_history_user_v1:";
     let activeSession = null;
     let syncQueue = Promise.resolve();
 
@@ -55,6 +56,24 @@
             duration: item.temps,
             leftApp: false
         }));
+    }
+
+    function userCacheKey(userId) {
+        return USER_CACHE_PREFIX + userId;
+    }
+
+    function saveUserCache(userId, history) {
+        localStorage.setItem(userCacheKey(userId), JSON.stringify(history));
+    }
+
+    function loadUserCache(userId) {
+        try {
+            const value = JSON.parse(localStorage.getItem(userCacheKey(userId)) || "[]");
+            return Array.isArray(value) ? value : [];
+        }
+        catch {
+            return [];
+        }
     }
 
     function localToRemote(localHistory) {
@@ -135,24 +154,25 @@
         const remote = await fetchRemote();
         if (remote === null) return;
         const local = loadLocalHistory();
-        let reconciledRemote;
+        const session = getSession();
+        if (!session) return;
+        const userId = session.user.id;
+        const previousOwner = localStorage.getItem(OWNER_KEY);
 
-        if (remote.length === 0) {
-            reconciledRemote = localToRemote(local);
-            if (reconciledRemote.length) await upsertRemote(reconciledRemote);
-            localStorage.setItem(MIGRATION_KEY, "1");
-            saveLocalHistory(local);
+        if (previousOwner && previousOwner !== userId) {
+            saveUserCache(previousOwner, local);
+            const reconciledLocal = remoteToLocal(remote);
+            saveLocalHistory(reconciledLocal);
+            saveUserCache(userId, reconciledLocal);
+            localStorage.setItem(OWNER_KEY, userId);
+            await upsertRemote(remote);
             return;
         }
 
+        const cache = previousOwner === userId ? loadUserCache(userId) : local;
         const remoteKeys = new Set(remote.map(remoteKey));
-        const matchingLocalByKey = new Map();
-        local.forEach(item => {
-            const key = sessionKey(item);
-            if (!matchingLocalByKey.has(key)) matchingLocalByKey.set(key, item);
-        });
         const uniqueLocal = [];
-        local.forEach(item => {
+        cache.forEach(item => {
             const key = sessionKey(item);
             if (!remoteKeys.has(key)) {
                 uniqueLocal.push(item);
@@ -160,17 +180,13 @@
             }
         });
 
-        reconciledRemote = remote.concat(localToRemote(uniqueLocal));
-        if (uniqueLocal.length) await upsertRemote(reconciledRemote);
+        const reconciledRemote = remote.concat(localToRemote(uniqueLocal));
+        await upsertRemote(reconciledRemote);
 
-        const reconciledLocal = remote.map(item => matchingLocalByKey.get(remoteKey(item)) || {
-            methodText: item.nom,
-            start: null,
-            duration: item.temps,
-            leftApp: false
-        }).concat(uniqueLocal);
+        const reconciledLocal = remoteToLocal(remote).concat(uniqueLocal);
         saveLocalHistory(reconciledLocal);
-        localStorage.setItem(MIGRATION_KEY, "1");
+        saveUserCache(userId, reconciledLocal);
+        localStorage.setItem(OWNER_KEY, userId);
     }
 
     function queueSync(operation) {
@@ -183,6 +199,11 @@
     window.EstudiProHistorySync = {
         setSession(session) {
             activeSession = session;
+        },
+        clearView() {
+            localStorage.setItem(LS_HISTORY_KEY, "[]");
+            localStorage.removeItem(OWNER_KEY);
+            window.dispatchEvent(new CustomEvent("estudipro-history-changed"));
         },
         async initialize(session) {
             activeSession = session;
@@ -198,12 +219,19 @@
                     temps: Math.max(0, Math.floor(Number(durationSeconds) || 0))
                 });
                 await upsertRemote(remote);
+                const session = getSession();
+                const reconciledLocal = remoteToLocal(remote);
+                saveUserCache(session.user.id, reconciledLocal);
             });
         },
         async clear() {
             return queueSync(async () => {
                 if (!getSession()) return;
                 await upsertRemote([]);
+                const session = getSession();
+                localStorage.setItem(LS_HISTORY_KEY, "[]");
+                saveUserCache(session.user.id, []);
+                window.dispatchEvent(new CustomEvent("estudipro-history-changed"));
             });
         }
     };

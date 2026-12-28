@@ -96,6 +96,8 @@ function escapeHtml(str) {
     });
 }
 
+window.addEventListener('estudipro-history-changed', renderHistory);
+
 // ================== CONFIG ESTILS ==================
 function applyStyleFromStorage() {
     const s = JSON.parse(localStorage.getItem(LS_STYLE_KEY) || '{}');

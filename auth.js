@@ -69,6 +69,9 @@
         }));
         if (window.EstudiProHistorySync) {
             window.EstudiProHistorySync.setSession(session || null);
+            if (!session) {
+                window.EstudiProHistorySync.clearView();
+            }
         }
     }
 
