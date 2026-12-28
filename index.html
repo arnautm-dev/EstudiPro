@@ -70,9 +70,9 @@
 
                 <div class="card">
                     <label for="methodInput">Què estudies?</label>
-                    <input id="methodInput" class="hide-when-active" type="text" placeholder="Ex: examen mates, deures història, etc." style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)">
+                    <input id="methodInput" class="method-input hide-when-active" type="text" placeholder="Ex: examen mates, deures història, etc.">
 
-                    <div style="height:12px"></div>
+                    <div class="section-space section-space--small"></div>
 
                     <label>Duració de la sessió</label>
                     <div class="controls">
@@ -80,13 +80,13 @@
                         <button class="dur-btn hide-when-active" data-min="25">25m</button>
                         <button class="dur-btn hide-when-active" data-min="50">50m</button>
                         <button class="dur-btn hide-when-active" data-min="90">90m</button>
-                        <input id="customMinutes" class="hide-when-active" type="number" min="0" placeholder="min" style="width:100px;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)">
+                        <input id="customMinutes" class="custom-minutes hide-when-active" type="number" min="0" placeholder="min">
                     </div>
 
-                    <div style="height:14px"></div>
+                    <div class="section-space section-space--large"></div>
                     <div class="row">
                         <button id="startBtn" class="btn">Iniciar</button>
-                        <button id="stopBtn" class="btn" style="display:none">Aturar</button>
+                        <button id="stopBtn" class="btn stop-button">Aturar</button>
                         <div class="sp"></div>
                         <button id="settingsBtn" class="btn">⚙</button>
                     </div>
@@ -101,7 +101,7 @@
 
             <aside class="right" id="right">
                 <div class="card">
-                    <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div class="history-heading">
                         <strong>Historial d'estudi</strong>
                         <div>
                             <button id="exportCsv" class="btn">Exporta CSV</button>
@@ -116,8 +116,8 @@
 
         <div id="overlay" class="overlay" tabindex="-1">
             <div class="reveal">
-                <div id="overlayTimer" style="font-weight:800;font-size:4.2rem"></div>
-                <div style="margin-top:10px;opacity:.9">Toca la pantalla per mostrar controls</div>
+                <div id="overlayTimer" class="overlay-timer"></div>
+                <div class="overlay-hint">Toca la pantalla per mostrar controls</div>
             </div>
         </div>
 
@@ -125,13 +125,13 @@
             <h3>Configuració</h3>
 
             <!-- Eliminats: controls de color per blobs (segons sol·licitud) -->
-            <div style="margin-top:12px">
+            <div class="drawer-section drawer-section--colors">
                 <label>Fons (degradat)</label>
                 <input type="color" id="bgColor1" value="#fafafa">
                 <input type="color" id="bgColor2" value="#fafafa">
             </div>
 
-            <div style="margin-top:14px">
+            <div class="drawer-section drawer-section--font">
                 <label>Tipus de font</label>
                 <select id="fontSel">
                     <option value="Montserrat">Montserrat</option>
@@ -151,14 +151,14 @@
                 </select>
             </div>
 
-            <div style="margin-top:18px;display:flex;gap:10px">
+            <div class="drawer-section drawer-section--actions">
                 <button id="saveStyle" class="btn">Desa configuracions</button>
             </div>
 
-            <hr style="margin:18px 0">
+            <hr class="drawer-divider">
             <div>
                 <strong>Accions</strong>
-                <div style="margin-top:10px;display:flex;gap:8px">
+                <div class="clear-history-actions">
                     <button id="clearHistory" class="btn">Neteja historial</button>
                 </div>
             </div>
