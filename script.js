@@ -233,6 +233,7 @@ function startSession(methodText, durationSec) {
     timerState.visibilityLost = false;
 
     header.classList.remove('show');
+    header.classList.add('session-active');
     app.classList.add('app-active');
     overlay.classList.add('active');
     startBtn.style.display = 'none';
@@ -287,6 +288,7 @@ async function stopSession(manual) {
         }
     }
 
+    header.classList.remove('session-active');
     app.classList.remove('app-active'); overlay.classList.remove('active');
     startBtn.style.display = 'inline-block'; stopBtn.style.display = 'none';
     timerLabel.textContent = 'Sense sessió';
