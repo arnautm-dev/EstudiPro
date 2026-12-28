@@ -96,6 +96,8 @@ function escapeHtml(str) {
     });
 }
 
+window.addEventListener('estudipro-history-changed', renderHistory);
+
 // ================== CONFIG ESTILS ==================
 function applyStyleFromStorage() {
     const s = JSON.parse(localStorage.getItem(LS_STYLE_KEY) || '{}');
@@ -200,6 +202,11 @@ clearHistory.addEventListener('click', () => {
     if (confirm('Netejar historial?')) {
         localStorage.removeItem(LS_HISTORY_KEY);
         renderHistory();
+        if (window.EstudiProHistorySync) {
+            EstudiProHistorySync.clear().catch(error => {
+                console.error('Could not clear EstudiPro cloud history:', error);
+            });
+        }
     }
 });
 
@@ -273,6 +280,11 @@ async function stopSession(manual) {
         last.duration = timerState.elapsedSec;
         last.leftApp = timerState.visibilityLost;
         saveHistory(hist);
+        if (window.EstudiProHistorySync) {
+            EstudiProHistorySync.addSession(last.methodText, last.duration).catch(error => {
+                console.error('Could not save EstudiPro session to the cloud:', error);
+            });
+        }
     }
 
     app.classList.remove('app-active'); overlay.classList.remove('active');
@@ -317,6 +329,9 @@ window.addEventListener('beforeunload', () => {
             last.duration = timerState.elapsedSec;
             last.leftApp = true;
             saveHistory(hist);
+            if (window.EstudiProHistorySync) {
+                EstudiProHistorySync.addSession(last.methodText, last.duration);
+            }
         }
     }
 });

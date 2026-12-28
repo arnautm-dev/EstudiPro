@@ -12,3 +12,8 @@
   from = "/eng"
   to = "/en"
   status = 301
+
+[[redirects]]
+  from = "/auth/callback"
+  to = "/index.html"
+  status = 200
