@@ -9,8 +9,10 @@
         ? {
             checking: "Checking your session...",
             title: "Welcome to EstudiPro",
-            description: "Sign in with AuthIdenta to use the study timer.",
+            description: "Sign in to access your account, or use EstudiPro without signing in.",
             login: "Continue with AuthIdenta",
+            signIn: "Sign in",
+            continueWithoutSigningIn: "Continue without signing in",
             retry: "Try again",
             logout: "Sign out",
             account: "My account",
@@ -28,8 +30,10 @@
         : {
             checking: "Comprovant la sessió...",
             title: "Benvingut/da a EstudiPro",
-            description: "Inicia sessió amb AuthIdenta per utilitzar el temporitzador d'estudi.",
+            description: "Inicia sessió per accedir al teu compte o utilitza EstudiPro sense iniciar-la.",
             login: "Continua amb AuthIdenta",
+            signIn: "Inicia sessió",
+            continueWithoutSigningIn: "Continua sense iniciar sessió",
             retry: "Torna-ho a provar",
             logout: "Tanca la sessió",
             account: "El meu compte",
@@ -69,17 +73,23 @@
         screen.hidden = false;
         loading.hidden = true;
         loginPanel.hidden = false;
-        accountButton.hidden = true;
         errorPanel.hidden = !message;
         retryButton.hidden = !message;
         errorPanel.textContent = message || "";
         loginButton.hidden = Boolean(message);
     }
 
+    function updateAccountButton() {
+        const label = activeSession && activeSession.user ? messages.account : messages.signIn;
+        accountButton.hidden = false;
+        accountButton.setAttribute("aria-label", label);
+        accountButton.title = label;
+    }
+
     function showApp() {
         screen.hidden = true;
         app.hidden = false;
-        accountButton.hidden = false;
+        updateAccountButton();
     }
 
     function displayValue(value) {
@@ -156,7 +166,7 @@
         if (!activeSession || !activeSession.refreshToken) {
             EstudiProSession.clear();
             activeSession = null;
-            showLogin(messages.error);
+            showApp();
             throw new Error("No refresh token is available.");
         }
 
@@ -184,7 +194,7 @@
                 EstudiProSession.clear();
                 activeSession = null;
                 console.error("EstudiPro session refresh failed:", error);
-                showLogin(messages.error);
+                showApp();
                 throw error;
             }
             finally {
@@ -233,10 +243,9 @@
         document.getElementById("authDescription").textContent = messages.description;
         document.getElementById("authLoadingText").textContent = messages.checking;
         document.getElementById("authProvider").textContent = messages.provider;
+        document.getElementById("authContinueButton").textContent = messages.continueWithoutSigningIn;
         loginButton.textContent = messages.login;
         retryButton.textContent = messages.retry;
-        accountButton.setAttribute("aria-label", messages.account);
-        accountButton.title = messages.account;
         document.getElementById("accountDialogTitle").textContent = messages.account;
         document.getElementById("accountCloseButton").textContent = messages.close;
         document.getElementById("authIdentaAccountLink").textContent = messages.accountLink;
@@ -249,13 +258,13 @@
         retryButton.addEventListener("click", startLogin);
         accountButton.addEventListener("click", () => {
             if (!activeSession || !activeSession.user) {
-                console.error("Cannot display the account without an authenticated user.");
-                showLogin(messages.error);
+                showLogin();
                 return;
             }
             renderAccount(activeSession.user);
             accountDialog.showModal();
         });
+        document.getElementById("authContinueButton").addEventListener("click", showApp);
         document.getElementById("accountCloseButton").addEventListener("click", () => {
             accountDialog.close();
         });
@@ -266,10 +275,9 @@
             return;
         }
 
-        setLoading();
         activeSession = EstudiProSession.load();
+        showApp();
         if (!activeSession) {
-            showLogin();
             return;
         }
 
@@ -303,7 +311,7 @@
             console.error("Could not validate EstudiPro session:", error);
             EstudiProSession.clear();
             activeSession = null;
-            showLogin(messages.error);
+            showApp();
         }
     }
 

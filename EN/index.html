@@ -44,10 +44,10 @@
         </nav>
     </header>
     <div id="header-hover-zone1"></div>
-    <div id="authScreen" class="auth-screen" role="main" aria-live="polite">
+    <div id="authScreen" class="auth-screen" role="main" aria-live="polite" hidden>
         <div class="auth-card">
             <h1 id="authTitle">Welcome to EstudiPro</h1>
-            <p id="authDescription">Sign in with AuthIdenta to use the study timer.</p>
+            <p id="authDescription">Sign in to access your account, or use EstudiPro without signing in.</p>
             <div id="authLoading" class="auth-loading" hidden>
                 <span class="auth-spinner" aria-hidden="true"></span>
                 <p id="authLoadingText">Checking your session...</p>
@@ -58,9 +58,10 @@
                 <button type="button" id="authRetryButton" class="btn auth-secondary" hidden>Try again</button>
                 <p id="authProvider" class="auth-provider">Authentication is handled by AuthIdenta.</p>
             </div>
+            <button type="button" id="authContinueButton" class="btn auth-secondary">Continue without signing in</button>
         </div>
     </div>
-    <div id="app" class="container" role="application" hidden>
+    <div id="app" class="container" role="application">
         <div class="main">
             <div class="left">
                 <div>
