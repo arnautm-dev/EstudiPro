@@ -73,6 +73,9 @@ body {
 }
 
 .comunitat-header-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
     max-width: 1400px;
     margin: 0 auto;
 }

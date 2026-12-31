@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Color Picker</title>
+    <title data-i18n="tool.colorPicker.pageTitle">Color Picker</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/auth-header.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="shortcut icon" href="icon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,27 +15,37 @@
 <body>
     <header class="secondary-header">
         <nav>
-            <a href="../../index.html">Inici</a>
-            <a href="../../about.html">Sobre EstudiPro</a>
-            <a href="../../help.html">Ajuda</a>
+            <a href="/" data-i18n="nav.home">Inici</a>
+            <a href="/about.html" data-i18n="nav.about">Sobre EstudiPro</a>
+            <a href="/help.html" data-i18n="nav.help">Ajuda</a>
             <li class="dropdown">
-                <a><b>Eines</b></a>
+                <a><b data-i18n="nav.tools">Eines</b></a>
                 <ul class="submenu">
-                    <li><a class="submenu-item" href="" target="_blank" rel="noopener noreferrer"><b>Color picker</b></a></li>
-                    <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard</a></li>
-                    <li><a class="submenu-item" href="../../eines/unit-conversor/" target="_blank" rel="noopener noreferrer">Conversor d'unitats</a></li>
-                    <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer">Conversor de fitxers</a></li>
-                    <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer">Taula periòdica</a></li>
+                    <li><a class="submenu-item" href="" target="_blank" rel="noopener noreferrer"><b data-i18n="nav.colorPicker">Color picker</b></a></li>
+                    <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="nav.dashboard">Dashboard</a></li>
+                    <li><a class="submenu-item" href="/eines/unit-conversor/" target="_blank" rel="noopener noreferrer" data-language-href="unitConverter" data-i18n="nav.unitConverter">Conversor d'unitats</a></li>
+                    <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer" data-i18n="nav.fileConverter">Conversor de fitxers</a></li>
+                    <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="nav.periodicTable">Taula periòdica</a></li>
                 </ul>
             </li>
+            <select id="languageSelect" class="language-select" aria-label="Idioma" title="Idioma" data-i18n-aria-label="language.label" data-i18n-title="language.label">
+                <option value="ca">Català</option>
+                <option value="en">English</option>
+            </select>
+            <a class="auth-account-trigger" href="/?account=1" aria-label="Inicia sessió o obre el teu compte" title="Inicia sessió o obre el teu compte" data-i18n-aria-label="auth.accountOrSignIn" data-i18n-title="auth.accountOrSignIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.25"></circle>
+                    <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
+            </a>
         </nav>
     </header>
 
     <main class="container">
-        <h1>Color Picker</h1>
+        <h1 data-i18n="tool.colorPicker.title">Color Picker</h1>
         <div class="controls">
             <label>
-                Color
+                <span data-i18n="tool.colorPicker.color">Color</span>
                 <input type="color" id="picker">
             </label>
             <label>
@@ -42,19 +53,20 @@
                 <input type="text" id="hex">
             </label>
             <button id="copyHex">
-                Copiar HEX
+                <span data-i18n="tool.colorPicker.copyHex">Copiar HEX</span>
             </button>
             <label>
                 RGB
                 <input type="text" id="rgb">
             </label>
             <button id="copyRgb">
-                Copiar RGB
+                <span data-i18n="tool.colorPicker.copyRgb">Copiar RGB</span>
             </button>
         </div>
     </main>
 
     <script src="script.js"></script>
+    <script src="/i18n.js"></script>
 
 </body>
 </html>

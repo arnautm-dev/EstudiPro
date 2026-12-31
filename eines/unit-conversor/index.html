@@ -6,6 +6,7 @@
     <title>Unit Converter</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/auth-header.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,19 +16,29 @@
 
     <header class="secondary-header">
         <nav>
-            <a href="../../index.html">Inici</a>
-            <a href="../../about.html">Sobre EstudiPro</a>
-            <a href="../../help.html">Ajuda</a>
+            <a href="/" data-i18n="nav.home">Inici</a>
+            <a href="/about.html" data-i18n="nav.about">Sobre EstudiPro</a>
+            <a href="/help.html" data-i18n="nav.help">Ajuda</a>
             <li class="dropdown">
-                <a><b>Eines</b></a>
+                <a><b data-i18n="nav.tools">Eines</b></a>
                 <ul class="submenu">
-                    <li><a class="submenu-item" href="../color-picker/index.html" target="_blank" rel="noopener noreferrer">Color picker</a></li>
-                    <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard</a></li>
-                    <li><a class="submenu-item" href="" target="_blank" rel="noopener noreferrer"><b>Conversor d'unitats</b></a></li>
-                    <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer">Conversor de fitxers</a></li>
-                    <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer">Taula periòdica</a></li>
+                    <li><a class="submenu-item" href="/eines/color-picker/" target="_blank" rel="noopener noreferrer" data-language-href="colorPicker" data-i18n="nav.colorPicker">Color picker</a></li>
+                    <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="nav.dashboard">Dashboard</a></li>
+                    <li><a class="submenu-item" href="" target="_blank" rel="noopener noreferrer"><b data-i18n="nav.unitConverter">Conversor d'unitats</b></a></li>
+                    <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer" data-i18n="nav.fileConverter">Conversor de fitxers</a></li>
+                    <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="nav.periodicTable">Taula periòdica</a></li>
                 </ul>
             </li>
+            <select id="languageSelect" class="language-select" aria-label="Language" title="Language" data-i18n-aria-label="language.label" data-i18n-title="language.label">
+                <option value="ca">Català</option>
+                <option value="en">English</option>
+            </select>
+            <a class="auth-account-trigger" href="/?account=1" aria-label="Inicia sessió o obre el teu compte" title="Inicia sessió o obre el teu compte" data-i18n-aria-label="auth.accountOrSignIn" data-i18n-title="auth.accountOrSignIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.25"></circle>
+                    <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
+            </a>
         </nav>
     </header>
 
@@ -177,6 +188,7 @@
 
 <script src="units.js"></script>
 <script src="script.js"></script>
+<script src="/i18n.js"></script>
 
 </body>
 </html>

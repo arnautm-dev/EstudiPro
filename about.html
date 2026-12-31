@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Informació | EstudiPro</title>
+    <title data-i18n="about.pageTitle">Informació | EstudiPro</title>
     <link rel="icon" type="image/x-icon" href="/media/estudipro_logo_neutre.ico">
 
 
@@ -18,89 +18,98 @@
 
     <!-- Estils separats -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/auth-header.css">
 </head>
 <body>
     <header class="secondary-header">
         <nav>
-            <a href="index.html">Inici</a>
-            <a href="about.html"><b>Sobre EstudiPro</b></a>
-            <a href="help.html">Ajuda</a>
+            <a href="/" data-i18n="nav.home">Inici</a>
+            <a href="/about.html" data-language-href="about"><b data-i18n="nav.about">Sobre EstudiPro</b></a>
+            <a href="/help.html" data-language-href="help" data-i18n="nav.help">Ajuda</a>
             <li class="dropdown">
-                <a>Eines</a>
+                <a data-i18n="nav.tools">Eines</a>
                 <ul class="submenu">
-                    <li><a class="submenu-item" href="eines/color-picker/" target="_blank" rel="noopener noreferrer">Color picker</a></li>
-                    <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard</a></li>
-                    <li><a class="submenu-item" href="eines/unit-conversor/" target="_blank" rel="noopener noreferrer">Conversor d'unitats</a></li>
-                    <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer">Conversor de fitxers</a></li>
-                    <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer">Taula periòdica</a></li>
+                    <li><a class="submenu-item" href="/eines/color-picker/" target="_blank" rel="noopener noreferrer" data-language-href="colorPicker" data-i18n="nav.colorPicker">Color picker</a></li>
+                    <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="nav.dashboard">Dashboard</a></li>
+                    <li><a class="submenu-item" href="/eines/unit-conversor/" target="_blank" rel="noopener noreferrer" data-language-href="unitConverter" data-i18n="nav.unitConverter">Conversor d'unitats</a></li>
+                    <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer" data-i18n="nav.fileConverter">Conversor de fitxers</a></li>
+                    <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="nav.periodicTable">Taula periòdica</a></li>
                 </ul>
             </li>
+            <select id="languageSelect" class="language-select" aria-label="Idioma" title="Idioma" data-i18n-aria-label="language.label" data-i18n-title="language.label">
+                <option value="ca">Català</option>
+                <option value="en">English</option>
+            </select>
+            <a class="auth-account-trigger" href="/?account=1" aria-label="Inicia sessió o obre el teu compte" title="Inicia sessió o obre el teu compte" data-i18n-aria-label="auth.accountOrSignIn" data-i18n-title="auth.accountOrSignIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.25"></circle>
+                    <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
+            </a>
         </nav>
     </header>
     <main class="aboutUs">
         <br><br><br><br>
         <div class="title">
         <h1>EstudiPro</h1>
-        <p class="sub">Temporitzador d'estudi minimalista i molt senzill d'utilitzar</p>
-        <img src="/media/estudipro_logo_color.png" alt="Logotip a color d'EstudiPro">
+        <p class="sub" data-i18n="about.subtitle">Temporitzador d'estudi minimalista i molt senzill d'utilitzar</p>
+        <img src="/media/estudipro_logo_color.png" alt="Logotip a color d'EstudiPro" data-i18n-alt="about.logoAlt">
         <br><br><br>
         </div>
         <div class="introduction">
-            <h2>Què és EstudiPro?</h2>
-            <p>EstudiPro és una plataforma en línia pensada per a persones que volen aprendre, organitzar i millorar els seus hàbits d'estudi d'una manera senzilla.
-            <br><br>
-            La filosofia d'EstudiPro combina tres pilars principals: organització, productivitat i aprenentatge continuat. L'objectiu no és només oferir eines per estudiar millor, sinó també proporcionar un entorn digital que ajudi a mantenir la constància i l'ordre.
-            <br><br>
-            Entre les seves funcionalitats principals, destaca  el       temporitzador d'estudi, que permet     fixar un objectiu de temps d'estudi o treball.   D'aquesta manera, l'usuari pot    concentrar-se        millor i evitar la desconcentarció. També incorpora una      secció     d'historial, que mostra el   temps     dedicat, la regularitat i l'evolució    dels hàbits al llarg    dels dies o setmanes.
-            <br><br>
-            Un altre aspecte important és la possibilitat   de        personalitzar l'experiència: des de     triar estils visuals i      colors, fins a  establir objectius concrets d'aprenentatge.      EstudiPro vol que cada estudiant pugui sentir que  l'eina         s'adapta al seu propi ritme i     manera de treballar.</p>
+            <h2 data-i18n="about.introHeading">Què és EstudiPro?</h2>
+            <p><span data-i18n="about.intro1">EstudiPro és una plataforma en línia pensada per a persones que volen aprendre, organitzar i millorar els seus hàbits d'estudi d'una manera senzilla.</span>
+            <br><br><span data-i18n="about.intro2">La filosofia d'EstudiPro combina tres pilars principals: organització, productivitat i aprenentatge continuat. L'objectiu no és només oferir eines per estudiar millor, sinó també proporcionar un entorn digital que ajudi a mantenir la constància i l'ordre.</span>
+            <br><br><span data-i18n="about.intro3">Entre les seves funcionalitats principals, destaca el temporitzador d'estudi, que permet fixar un objectiu de temps d'estudi o treball. D'aquesta manera, l'usuari pot concentrar-se millor i evitar la desconcentració. També incorpora una secció d'historial, que mostra el temps dedicat, la regularitat i l'evolució dels hàbits al llarg dels dies o setmanes.</span>
+            <br><br><span data-i18n="about.intro4">Un altre aspecte important és la possibilitat de personalitzar l'experiència: des de triar estils visuals i colors, fins a establir objectius concrets d'aprenentatge. EstudiPro vol que cada estudiant pugui sentir que l'eina s'adapta al seu propi ritme i manera de treballar.</span></p>
         </div>
         <br><br>
         <div class="faq">
-            <h2>Preguntes freqüents</h2>
+            <h2 data-i18n="about.faqHeading">Preguntes freqüents</h2>
             <details>
-                <summary>És gratuït?</summary>
-                <p>Actualment, EstudiPro es pot utilitzar de forma gratuïta. En el futur podria tenir opcions avançades amb subscripció.</p>
+                <summary data-i18n="about.faq1Question">És gratuït?</summary>
+                <p data-i18n="about.faq1Answer">Actualment, EstudiPro es pot utilitzar de forma gratuïta. En el futur podria tenir opcions avançades amb subscripció.</p>
             </details>
             <details>
-                <summary>Necessito registrar-me per utilitzar EstudiPro?</summary>
-                <p>Per utilitzar el temporitzador d'estudi, inicia sessió amb AuthIdenta. El teu historial d'estudi continua desat localment en aquest navegador.</p>
+                <summary data-i18n="about.faq2Question">Necessito registrar-me per utilitzar EstudiPro?</summary>
+                <p data-i18n="about.faq2Answer">Per utilitzar el temporitzador d'estudi, inicia sessió amb AuthIdenta. El teu historial d'estudi continua desat localment en aquest navegador.</p>
             </details>
             <details>
-                <summary>Quins dispositius són compatibles?</summary>
-                <p>Funciona des de qualsevol navegador web, tant a ordinadors com a mòbils o tauletes.</p>
+                <summary data-i18n="about.faq3Question">Quins dispositius són compatibles?</summary>
+                <p data-i18n="about.faq3Answer">Funciona des de qualsevol navegador web, tant a ordinadors com a mòbils o tauletes.</p>
             </details>
             <details>
-                <summary>Quines eines inclou?</summary>
-                <p>Un temporitzador d'estudi, estadístiques i opcions de personalització estètica. També inclou uns selector de color, conversor d'unitats i fitxers i accés directe a una dashboard.</p>
+                <summary data-i18n="about.faq4Question">Quines eines inclou?</summary>
+                <p data-i18n="about.faq4Answer">Un temporitzador d'estudi, estadístiques i opcions de personalització estètica. També inclou un selector de color, conversor d'unitats i fitxers i accés directe a un dashboard.</p>
             </details>
             <details>
-                <summary>EstudiPro només serveix per a estudiants?</summary>
-                <p>No. També és útil per a professionals, opositors, freelancers o qualsevol persona que vulgui organitzar millor el seu temps.</p>
+                <summary data-i18n="about.faq5Question">EstudiPro només serveix per a estudiants?</summary>
+                <p data-i18n="about.faq5Answer">No. També és útil per a professionals, opositors, freelancers o qualsevol persona que vulgui organitzar millor el seu temps.</p>
             </details>
             <details>
-                <summary>Es pot personalitzar l'aparença??</summary>
-                <p>Sí. Pots triar estils visuals, colors i fonts perquè l'aplicació s'adapti al teu gust.</p>
+                <summary data-i18n="about.faq6Question">Es pot personalitzar l'aparença?</summary>
+                <p data-i18n="about.faq6Answer">Sí. Pots triar estils visuals, colors i fonts perquè l'aplicació s'adapti al teu gust.</p>
             </details>
             <details>
-                <summary>Quins idiomes té disponibles?</summary>
-                <p>Inicialment està disponible només en català i anglès, però s'està treballant per ampliar més idiomes com el castellà.</p>
+                <summary data-i18n="about.faq7Question">Quins idiomes té disponibles?</summary>
+                <p data-i18n="about.faq7Answer">Inicialment està disponible en català i anglès, però s'està treballant per ampliar més idiomes com el castellà.</p>
             </details>
             <details>
-                <summary>Què diferencia EstudiPro d'altres aplicacions?</summary>
-                <p>La seva combinació de simplicitat, eines bàsiques però efectives i una orientació clara a l'aprenentatge constant.</p>
+                <summary data-i18n="about.faq8Question">Què diferencia EstudiPro d'altres aplicacions?</summary>
+                <p data-i18n="about.faq8Answer">La seva combinació de simplicitat, eines bàsiques però efectives i una orientació clara a l'aprenentatge constant.</p>
             </details>
         </div>
         <br><br>
         <div class="versions">
-            <h2>Versions</h2>
-            <p>Pots veure el control de versions i el codi font <a href="https://github.com/arnautm-dev/EstudiPro" target="_blank" rel="noopener">aquí</a>.</p>
+            <h2 data-i18n="about.versionsHeading">Versions</h2>
+            <p><span data-i18n="about.versionsBeforeLink">Pots veure el control de versions i el codi font</span> <a href="https://github.com/arnautm-dev/EstudiPro" target="_blank" rel="noopener" data-i18n="about.link">aquí</a>.</p>
         </div>
         <br><br>
         <div class="contact">
-            <h2>Contacte</h2>
-            <p>Per a més informació, dubtes o suggeriments podeu contactar amb <a href="mailto:arnautm-dev@proton.me">arnautm-dev@proton.me</a>. Gràcies.</p>
+            <h2 data-i18n="about.contactHeading">Contacte</h2>
+            <p><span data-i18n="about.contactBeforeLink">Per a més informació, dubtes o suggeriments podeu contactar amb</span> <a href="mailto:arnautm-dev@proton.me">arnautm-dev@proton.me</a>. <span data-i18n="about.contactAfterLink">Gràcies.</span></p>
         </div>
     </main>
+        <script src="/i18n.js"></script>
 </body>
 </html>

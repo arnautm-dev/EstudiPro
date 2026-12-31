@@ -9,8 +9,43 @@
   status = 301
 
 [[redirects]]
+  from = "/en"
+  to = "/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/en/"
+  to = "/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/EN"
+  to = "/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/EN/"
+  to = "/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/en/*"
+  to = "/:splat?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/EN/*"
+  to = "/:splat?lang=en"
+  status = 301
+
+[[redirects]]
   from = "/eng"
-  to = "/en"
+  to = "/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/eng/*"
+  to = "/:splat?lang=en"
   status = 301
 
 [[redirects]]

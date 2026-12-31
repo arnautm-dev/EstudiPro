@@ -51,11 +51,7 @@
         const verifier = generateRandomString(32);
         const state = generateRandomString(32);
         const challenge = await generateCodeChallenge(verifier);
-        const returnPath = window.location.pathname === "/auth/callback"
-            ? getReturnPath()
-            : /^\/en(?:\/|$)/i.test(window.location.pathname)
-                ? "/EN/"
-                : "/";
+        const returnPath = getReturnPath();
 
         sessionStorage.setItem(PKCE_KEY, verifier);
         sessionStorage.setItem(STATE_KEY, state);
@@ -149,7 +145,7 @@
     }
 
     function getReturnPath() {
-        return sessionStorage.getItem(RETURN_PATH_KEY) === "/EN/" ? "/EN/" : "/";
+        return "/";
     }
 
     function clearPkceState(preserveReturnPath) {
@@ -158,7 +154,7 @@
         if (!preserveReturnPath) sessionStorage.removeItem(RETURN_PATH_KEY);
     }
 
-    async function logout(endpoints, session, destination) {
+    async function logout(endpoints, session) {
         if (endpoints && endpoints.revocation_endpoint && session) {
             try {
                 const response = await fetch(endpoints.revocation_endpoint, {
@@ -177,7 +173,7 @@
                 console.warn("No s'ha pogut contactar amb AuthIdenta per revocar la sessió; la sessió local s'ha tancat.");
             }
         }
-        window.location.replace(destination === "/EN/" ? "/EN/" : "/");
+        window.location.replace("/");
     }
 
     window.EstudiProOAuth = {

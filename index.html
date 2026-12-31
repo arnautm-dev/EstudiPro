@@ -18,23 +18,28 @@
 
     <!-- Estils separats -->
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/auth-header.css">
 </head>
 <body>
     <header class="home-header">
         <nav>
-            <a href="/"><b>Inici</b></a>
-            <a href="/about.html">Sobre EstudiPro</a>
-            <a href="/help.html">Ajuda</a>
+            <a href="/"><b data-i18n="nav.home">Inici</b></a>
+            <a href="/about.html" data-language-href="about" data-i18n="nav.about">Sobre EstudiPro</a>
+            <a href="/help.html" data-language-href="help" data-i18n="nav.help">Ajuda</a>
             <li class="dropdown">
-                <a>Eines</a>
+                <a data-i18n="nav.tools">Eines</a>
                 <ul class="submenu">
-                    <li><a class="submenu-item" href="/eines/color-picker/" target="_blank" rel="noopener noreferrer">Color picker</a></li>
-                    <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard</a></li>
-                    <li><a class="submenu-item" href="/eines/unit-conversor/" target="_blank" rel="noopener noreferrer">Conversor d'unitats</a></li>
-                    <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer">Conversor de fitxers</a></li>
-                    <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer">Taula periòdica</a></li>
+                    <li><a class="submenu-item" href="/eines/color-picker/" target="_blank" rel="noopener noreferrer" data-i18n="nav.colorPicker" data-language-href="colorPicker">Color picker</a></li>
+                    <li><a class="submenu-item" href="https://dashboard-inici.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="nav.dashboard">Dashboard</a></li>
+                    <li><a class="submenu-item" href="/eines/unit-conversor/" target="_blank" rel="noopener noreferrer" data-i18n="nav.unitConverter" data-language-href="unitConverter">Conversor d'unitats</a></li>
+                    <li><a class="submenu-item" href="https://convertio.co/" target="_blank" rel="noopener noreferrer" data-i18n="nav.fileConverter">Conversor de fitxers</a></li>
+                    <li><a class="submenu-item" href="https://taulaperiodica.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="nav.periodicTable">Taula periòdica</a></li>
                 </ul>
             </li>
+            <select id="languageSelect" class="language-select" aria-label="Idioma" title="Idioma" data-i18n-aria-label="language.label" data-i18n-title="language.label">
+                <option value="ca">Català</option>
+                <option value="en">English</option>
+            </select>
             <button type="button" id="authAccountButton" class="auth-account-trigger" aria-label="El meu compte" title="El meu compte" hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="8" r="3.25"></circle>
@@ -66,16 +71,16 @@
             <div class="left">
                 <div>
                     <h1>EstudiPro</h1>
-                    <p class="sub">Temporitzador d'estudi minimalista i molt senzill d'utilitzar</p>
+                    <p class="sub" data-i18n="app.subtitle">Temporitzador d'estudi minimalista i molt senzill d'utilitzar</p>
                 </div>
 
                 <div class="card">
-                    <label for="methodInput">Què estudies?</label>
-                    <input id="methodInput" class="method-input hide-when-active" type="text" placeholder="Ex: examen mates, deures història, etc.">
+                    <label for="methodInput" data-i18n="timer.methodLabel">Què estudies?</label>
+                    <input id="methodInput" class="method-input hide-when-active" type="text" placeholder="Ex: examen mates, deures història, etc." data-i18n-placeholder="timer.methodPlaceholder">
 
                     <div class="section-space section-space--small"></div>
 
-                    <label>Duració de la sessió</label>
+                    <label data-i18n="timer.durationLabel">Duració de la sessió</label>
                     <div class="controls">
                         <button class="dur-btn hide-when-active" data-min="15">15m</button>
                         <button class="dur-btn hide-when-active" data-min="25">25m</button>
@@ -86,8 +91,8 @@
 
                     <div class="section-space section-space--large"></div>
                     <div class="row">
-                        <button id="startBtn" class="btn">Iniciar</button>
-                        <button id="stopBtn" class="btn stop-button">Aturar</button>
+                        <button id="startBtn" class="btn" data-i18n="timer.start">Iniciar</button>
+                        <button id="stopBtn" class="btn stop-button" data-i18n="timer.stop">Aturar</button>
                         <div class="sp"></div>
                         <button id="settingsBtn" class="btn">⚙</button>
                     </div>
@@ -95,7 +100,7 @@
 
                 <div class="card timer-area" id="timerCard">
                     <div id="timerDisplay" class="timer-display">00:00</div>
-                    <div id="timerLabel" class="timer-label">Sense sessió</div>
+                    <div id="timerLabel" class="timer-label" data-i18n="timer.noSession">Sense sessió</div>
                 </div>
 
             </div>
@@ -103,9 +108,9 @@
             <aside class="right" id="right">
                 <div class="card">
                     <div class="history-heading">
-                        <strong>Historial d'estudi</strong>
+                        <strong data-i18n="history.title">Historial d'estudi</strong>
                         <div>
-                            <button id="exportCsv" class="btn">Exporta CSV</button>
+                            <button id="exportCsv" class="btn" data-i18n="history.export">Exporta CSV</button>
                         </div>
                     </div>
                     <div class="history-list" id="historyList" aria-live="polite"></div>
@@ -118,22 +123,22 @@
         <div id="overlay" class="overlay" tabindex="-1">
             <div class="reveal">
                 <div id="overlayTimer" class="overlay-timer"></div>
-                <div class="overlay-hint">Toca la pantalla per mostrar controls</div>
+                <div class="overlay-hint" data-i18n="timer.overlayHint">Toca la pantalla per mostrar controls</div>
             </div>
         </div>
 
         <aside id="drawer" class="drawer" aria-hidden="true">
-            <h3>Configuració</h3>
+            <h3 data-i18n="settings.title">Configuració</h3>
 
             <!-- Eliminats: controls de color per blobs (segons sol·licitud) -->
             <div class="drawer-section drawer-section--colors">
-                <label>Fons (degradat)</label>
+                <label data-i18n="settings.background">Fons (degradat)</label>
                 <input type="color" id="bgColor1" value="#fafafa">
                 <input type="color" id="bgColor2" value="#fafafa">
             </div>
 
             <div class="drawer-section drawer-section--font">
-                <label>Tipus de font</label>
+                <label data-i18n="settings.font">Tipus de font</label>
                 <select id="fontSel">
                     <option value="Montserrat">Montserrat</option>
                     <option value="Inter">Inter</option>
@@ -153,14 +158,14 @@
             </div>
 
             <div class="drawer-section drawer-section--actions">
-                <button id="saveStyle" class="btn">Desa configuracions</button>
+                <button id="saveStyle" class="btn" data-i18n="settings.save">Desa configuracions</button>
             </div>
 
             <hr class="drawer-divider">
             <div>
-                <strong>Accions</strong>
+                <strong data-i18n="settings.actions">Accions</strong>
                 <div class="clear-history-actions">
-                    <button id="clearHistory" class="btn">Neteja historial</button>
+                    <button id="clearHistory" class="btn" data-i18n="history.clear">Neteja historial</button>
                 </div>
             </div>
         </aside>
@@ -190,6 +195,7 @@
         </div>
     </dialog>
 
+    <script src="/i18n.js"></script>
     <script src="/auth-config.js"></script>
     <script src="/auth-oauth.js"></script>
     <script src="/auth-session.js"></script>

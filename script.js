@@ -64,7 +64,7 @@ function renderHistory() {
     const data = loadHistory().slice().reverse();
     historyList.innerHTML = '';
     if (!data.length) {
-        historyList.innerHTML = '<div class="muted">Sense registres</div>';
+        historyList.innerHTML = `<div class="muted">${EstudiProI18n.translate('history.empty')}</div>`;
         return;
     }
     data.forEach(item => {
@@ -76,7 +76,7 @@ function renderHistory() {
         </div>
         <div style="text-align:right">
             <div style="font-weight:700">${formatMinutes(item.duration)}</div>
-            <div class="muted">${item.leftApp ? 'Sortida durant sessió' : 'Sessió contínua'}</div>
+            <div class="muted">${item.leftApp ? EstudiProI18n.translate('history.leftDuringSession') : EstudiProI18n.translate('history.continuousSession')}</div>
         </div>`;
         historyList.appendChild(el);
     });
@@ -97,6 +97,12 @@ function escapeHtml(str) {
 }
 
 window.addEventListener('estudipro-history-changed', renderHistory);
+window.addEventListener('estudipro-language-changed', () => {
+    renderHistory();
+    timerLabel.textContent = timerState.running
+        ? timerState.methodText
+        : EstudiProI18n.translate('timer.noSession');
+});
 
 // ================== CONFIG ESTILS ==================
 function applyStyleFromStorage() {
@@ -153,7 +159,7 @@ saveStyle.addEventListener('click', () => {
     const o = { bg1: bgColor1.value, bg2: bgColor2.value, font: fontSel.value };
     localStorage.setItem(LS_STYLE_KEY, JSON.stringify(o));
     applyStyleFromStorage();
-    alert('Estil guardat localment');
+    alert(EstudiProI18n.translate('settings.saved'));
 });
 
 // helper: update CSS var when bg1 color changes
@@ -177,7 +183,7 @@ startBtn.addEventListener('click', () => {
     const hasCustom = String(customMinutes.value).trim() !== '';
     let minutes = hasCustom ? Math.max(0, Number(customMinutes.value) || 0) : 0;
     const durationSec = Math.max(0, Math.floor(minutes * 60));
-    startSession(methodText || 'Sessió', durationSec);
+    startSession(methodText || EstudiProI18n.translate('timer.session'), durationSec);
 });
 
 stopBtn.addEventListener('click', () => { stopSession(true); });
@@ -199,7 +205,7 @@ document.addEventListener('click', (e) => {
 });
 
 clearHistory.addEventListener('click', () => {
-    if (confirm('Netejar historial?')) {
+    if (confirm(EstudiProI18n.translate('history.clearConfirmation'))) {
         localStorage.removeItem(LS_HISTORY_KEY);
         renderHistory();
         if (window.EstudiProHistorySync) {
@@ -212,7 +218,7 @@ clearHistory.addEventListener('click', () => {
 
 exportCsv.addEventListener('click', () => {
     const arr = loadHistory();
-    if (!arr.length) { alert('Sense dades per exportar'); return; }
+    if (!arr.length) { alert(EstudiProI18n.translate('history.noData')); return; }
     let csv = 'method_text,start,duration_sec,left_app\n';
     arr.forEach(r => csv += `"${(r.methodText||'').replace(/"/g,'""')}",${r.start},${r.duration || 0},${r.leftApp}\n`);
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -238,7 +244,7 @@ function startSession(methodText, durationSec) {
     overlay.classList.add('active');
     startBtn.style.display = 'none';
     stopBtn.style.display = 'inline-block';
-    timerLabel.textContent = methodText || 'Sessió';
+    timerLabel.textContent = methodText || EstudiProI18n.translate('timer.session');
 
     requestWakeLock();
 
@@ -291,7 +297,7 @@ async function stopSession(manual) {
     header.classList.remove('session-active');
     app.classList.remove('app-active'); overlay.classList.remove('active');
     startBtn.style.display = 'inline-block'; stopBtn.style.display = 'none';
-    timerLabel.textContent = 'Sense sessió';
+    timerLabel.textContent = EstudiProI18n.translate('timer.noSession');
     renderHistory();
 }
 

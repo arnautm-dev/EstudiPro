@@ -1,53 +1,8 @@
 (function () {
     "use strict";
 
-    const isEnglish = /^\/en(?:\/|$)/i.test(window.location.pathname) ||
-        (window.location.pathname === "/auth/callback" &&
-            sessionStorage.getItem("estudipro.oauth.returnPath") === "/EN/");
-    const returnPath = isEnglish ? "/EN/" : "/";
-    const messages = isEnglish
-        ? {
-            checking: "Checking your session...",
-            title: "Welcome to EstudiPro",
-            description: "Sign in to access your account, or use EstudiPro without signing in.",
-            login: "Continue with AuthIdenta",
-            signIn: "Sign in",
-            continueWithoutSigningIn: "Continue without signing in",
-            retry: "Try again",
-            logout: "Sign out",
-            account: "My account",
-            accountLink: "Open your account at AuthIdenta",
-            close: "Close",
-            fullName: "Full name",
-            username: "Username",
-            email: "Email",
-            notProvided: "Not provided",
-            provider: "Authentication is handled by AuthIdenta.",
-            error: "Could not sign in with AuthIdenta. Please try again.",
-            cancelled: "Authorization was cancelled.",
-            security: "The security check failed. Please try again."
-        }
-        : {
-            checking: "Comprovant la sessió...",
-            title: "Benvingut/da a EstudiPro",
-            description: "Inicia sessió per accedir al teu compte o utilitza EstudiPro sense iniciar-la.",
-            login: "Continua amb AuthIdenta",
-            signIn: "Inicia sessió",
-            continueWithoutSigningIn: "Continua sense iniciar sessió",
-            retry: "Torna-ho a provar",
-            logout: "Tanca la sessió",
-            account: "El meu compte",
-            accountLink: "Obre el teu compte a AuthIdenta",
-            close: "Tanca",
-            fullName: "Nom complet",
-            username: "Nom d'usuari",
-            email: "Correu electrònic",
-            notProvided: "No proporcionat",
-            provider: "L'autenticació es gestiona mitjançant AuthIdenta.",
-            error: "No s'ha pogut iniciar la sessió amb AuthIdenta. Torna-ho a provar.",
-            cancelled: "Has cancel·lat l'autorització.",
-            security: "La verificació de seguretat ha fallat. Torna-ho a provar."
-        };
+    const returnPath = "/";
+    let messages = getMessages();
 
     const screen = document.getElementById("authScreen");
     const loading = document.getElementById("authLoading");
@@ -62,6 +17,50 @@
     let activeSession = null;
     let activeEndpoints = null;
     let refreshPromise = null;
+
+    function getMessages() {
+        const translate = window.EstudiProI18n.translate;
+        return {
+            checking: translate("auth.checking"),
+            title: translate("auth.title"),
+            description: translate("auth.description"),
+            login: translate("auth.login"),
+            signIn: translate("auth.signIn"),
+            continueWithoutSigningIn: translate("auth.continueWithoutSigningIn"),
+            retry: translate("auth.retry"),
+            logout: translate("auth.logout"),
+            account: translate("auth.account"),
+            accountLink: translate("auth.accountLink"),
+            close: translate("auth.close"),
+            fullName: translate("auth.fullName"),
+            username: translate("auth.username"),
+            email: translate("auth.email"),
+            notProvided: translate("auth.notProvided"),
+            provider: translate("auth.provider"),
+            error: translate("auth.error"),
+            cancelled: translate("auth.cancelled"),
+            security: translate("auth.security")
+        };
+    }
+
+    function applyAuthTranslations() {
+        document.getElementById("authTitle").textContent = messages.title;
+        document.getElementById("authDescription").textContent = messages.description;
+        document.getElementById("authLoadingText").textContent = messages.checking;
+        document.getElementById("authProvider").textContent = messages.provider;
+        document.getElementById("authContinueButton").textContent = messages.continueWithoutSigningIn;
+        loginButton.textContent = messages.login;
+        retryButton.textContent = messages.retry;
+        document.getElementById("accountDialogTitle").textContent = messages.account;
+        document.getElementById("accountCloseButton").textContent = messages.close;
+        document.getElementById("authIdentaAccountLink").textContent = messages.accountLink;
+        document.querySelectorAll("[data-profile-label]").forEach(element => {
+            const label = messages[element.dataset.profileLabel];
+            if (label) element.textContent = label;
+        });
+        accountLogoutButton.textContent = messages.logout;
+        updateAccountButton();
+    }
 
     function notifyAuthChanged(session) {
         window.dispatchEvent(new CustomEvent("estudipro-auth-changed", {
@@ -121,6 +120,15 @@
         Object.entries(values).forEach(([id, value]) => {
             document.getElementById(id).textContent = value;
         });
+    }
+
+    function openAccountOrLogin() {
+        if (!activeSession || !activeSession.user) {
+            showLogin();
+            return;
+        }
+        renderAccount(activeSession.user);
+        accountDialog.showModal();
     }
 
     function isCallback() {
@@ -236,7 +244,6 @@
     async function signOut() {
         const session = activeSession;
         const endpoints = activeEndpoints;
-        const destination = EstudiProOAuth.getReturnPath();
         EstudiProSession.clear();
         EstudiProOAuth.clearPkceState();
         activeSession = null;
@@ -244,7 +251,7 @@
         notifyAuthChanged(null);
         accountLogoutButton.disabled = true;
         try {
-            await EstudiProOAuth.logout(endpoints, session, destination);
+            await EstudiProOAuth.logout(endpoints, session);
         }
         catch (error) {
             console.error("Could not complete AuthIdenta logout:", error);
@@ -253,32 +260,14 @@
     }
 
     async function start() {
-        document.documentElement.lang = isEnglish ? "en" : "ca";
-        document.getElementById("authTitle").textContent = messages.title;
-        document.getElementById("authDescription").textContent = messages.description;
-        document.getElementById("authLoadingText").textContent = messages.checking;
-        document.getElementById("authProvider").textContent = messages.provider;
-        document.getElementById("authContinueButton").textContent = messages.continueWithoutSigningIn;
-        loginButton.textContent = messages.login;
-        retryButton.textContent = messages.retry;
-        document.getElementById("accountDialogTitle").textContent = messages.account;
-        document.getElementById("accountCloseButton").textContent = messages.close;
-        document.getElementById("authIdentaAccountLink").textContent = messages.accountLink;
-        document.querySelectorAll("[data-profile-label]").forEach(element => {
-            const label = messages[element.dataset.profileLabel];
-            if (label) element.textContent = label;
+        applyAuthTranslations();
+        window.addEventListener("estudipro-language-changed", () => {
+            messages = getMessages();
+            applyAuthTranslations();
         });
-        accountLogoutButton.textContent = messages.logout;
         loginButton.addEventListener("click", startLogin);
         retryButton.addEventListener("click", startLogin);
-        accountButton.addEventListener("click", () => {
-            if (!activeSession || !activeSession.user) {
-                showLogin();
-                return;
-            }
-            renderAccount(activeSession.user);
-            accountDialog.showModal();
-        });
+        accountButton.addEventListener("click", openAccountOrLogin);
         document.getElementById("authContinueButton").addEventListener("click", showApp);
         document.getElementById("accountCloseButton").addEventListener("click", () => {
             accountDialog.close();
@@ -290,9 +279,17 @@
             return;
         }
 
+        const shouldOpenAccount = new URLSearchParams(window.location.search).get("account") === "1";
+        if (shouldOpenAccount) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("account");
+            history.replaceState({}, "", url.pathname + url.search + url.hash);
+        }
+
         activeSession = EstudiProSession.load();
         showApp();
         if (!activeSession) {
+            if (shouldOpenAccount) showLogin();
             return;
         }
 
@@ -327,12 +324,14 @@
                 });
             }
             showApp();
+            if (shouldOpenAccount) openAccountOrLogin();
         }
         catch (error) {
             console.error("Could not validate EstudiPro session:", error);
             EstudiProSession.clear();
             activeSession = null;
             showApp();
+            if (shouldOpenAccount) showLogin();
         }
     }
 
